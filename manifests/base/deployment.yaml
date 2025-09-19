@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quarkus-app-openshift
+  labels:
+    app: quarkus-app-openshift
+    backstage.io/kubernetes-id: quarkus-app-openshift
+spec:
+  selector:
+    matchLabels:
+      app: quarkus-app-openshift
+  template:
+    metadata:
+      labels:
+        app: quarkus-app-openshift
+        backstage.io/kubernetes-id: quarkus-app-openshift
+    spec:
+      containers:
+        - name: quarkus-app-openshift
+          image: CHANGE_ME
+          ports:
+            - containerPort: 
+              name: http
+          livenessProbe:
+            httpGet:
+              port: 
+              path: 
+              scheme: HTTP
+            timeoutSeconds: 1
+            periodSeconds: 10
+            successThreshold: 1
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              port: 
+              path: 
+              scheme: HTTP
+            timeoutSeconds: 1
+            periodSeconds: 10
+            successThreshold: 1
+            failureThreshold: 3
+          resources:
+            limits:
+              cpu: 1
+              memory: 1024Mi
